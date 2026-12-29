@@ -1,0 +1,62 @@
+{
+  "name": "local-network-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "author": "rsdev.ir",
+  "description": "RSDev local TCP/UDP and network traffic monitor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rsf9495/local-network-monitor.git"
+  },
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "@electron/universal": {
+      "minimatch": "^11.0.30"
+    },
+    "app-builder-lib": {
+      "minimatch": "^11.0.30",
+      "semver": "^7.8.6"
+    },
+    "tar": "^8.2.3"
+  },
+  "build": {
+    "appId": "ir.rsdev.localnetworkmonitor",
+    "productName": "RSDev Local Network Monitor",
+    "copyright": "Copyright © 2026 rsdev.ir",
+    "asar": true,
+    "compression": "normal",
+    "files": [
+      "desktop/**/*",
+      "src/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "artifactName": "RSDev-Local-Network-Monitor-${version}-${arch}.${ext}"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

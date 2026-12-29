@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSDev — مانیتور شبکه لوکال</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">LOCAL NETWORK MONITOR</p>
+          <h1>ترافیک شبکه لوکال</h1>
+        </div>
+        <div class="status" id="status">
+          <span class="status-dot"></span>
+          <span id="statusText">در حال اتصال...</span>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="card">
+          <span class="card-label">پورت‌های فعال</span>
+          <strong id="activePorts">—</strong>
+          <small id="activePortHint">TCP و UDP</small>
+        </article>
+        <article class="card">
+          <span class="card-label">اتصال‌ها</span>
+          <strong id="connections">—</strong>
+          <small>اتصال‌های جاری</small>
+        </article>
+        <article class="card">
+          <span class="card-label">دریافت‌شده در رابط</span>
+          <strong id="rxRate">—</strong>
+          <small>تمام رابط‌های شبکه</small>
+        </article>
+        <article class="card">
+          <span class="card-label">ارسال‌شده از رابط</span>
+          <strong id="txRate">—</strong>
+          <small>تمام رابط‌های شبکه</small>
+        </article>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>نرخ ترافیک لحظه‌ای</h2>
+            <p>نرخ کل دریافت و ارسال؛ نمونه‌برداری هر ۲ ثانیه</p>
+          </div>
+          <span id="updatedAt">—</span>
+        </div>
+        <canvas id="trafficChart" height="220"></canvas>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>مصرف زنده به تفکیک اینترفیس</h2>
+            <p>نرخ بر اساس شمارنده‌های سیستم‌عامل؛ بسته در ثانیه و حجم داده در ثانیه</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اینترفیس شبکه</th>
+                <th>دریافت</th>
+                <th>بسته دریافتی/ثانیه</th>
+                <th>کل بسته دریافتی</th>
+                <th>ارسال</th>
+                <th>بسته ارسالی/ثانیه</th>
+                <th>کل بسته ارسالی</th>
+              </tr>
+            </thead>
+            <tbody id="interfacesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>پورت‌های لوکال فعال</h2>
+            <p>تجمع‌شده از اتصال‌های TCP و UDP</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>پورت</th>
+                <th>پروتکل</th>
+                <th>اتصال‌ها</th>
+                <th>وضعیت‌ها</th>
+                <th>پردازش‌ها</th>
+              </tr>
+            </thead>
+            <tbody id="portsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>اتصال‌های شبکه</h2>
+            <p>تمام سوکت‌های در حال مشاهده توسط سیستم‌عامل</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>پروتکل</th>
+                <th>وضعیت</th>
+                <th>مقصد لوکال</th>
+                <th>نقطه دور</th>
+                <th>پردازش</th>
+              </tr>
+            </thead>
+            <tbody id="connectionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>© 2026 rsdev.ir — کلیه حقوق محفوظ است</footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
